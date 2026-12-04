@@ -1,0 +1,10 @@
+# Advent of Code personal input and output files
+inp
+sample
+op
+
+# Compiled executables and binaries
+*.exe
+*.out
+*.app
+a.out
