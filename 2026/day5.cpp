@@ -1,4 +1,3 @@
-#include <cassert>
 #include <functional>
 #include <iostream>
 #include <queue>
@@ -42,9 +41,11 @@ int main() {
             if (inp[2] == ']') {
                 operations.push_back([digit] (int x) { return x * 10 + digit; });
             } else {
-                assert(inp[2 == '-']);
                 int replace = inp[4] - '0';
                 operations.push_back([digit, replace] (int x) {
+                    if (digit == 0 && x == 0) {
+                        return replace;
+                    }
                     int res = 0;
                     int pow = 1;
                     while (x) {
@@ -56,9 +57,6 @@ int main() {
                         }
                         pow *= 10;
                         x /= 10;
-                    }
-                    if (digit == 0 && x == 0) {
-                        res = replace;
                     }
                     return res;
                 });
@@ -80,10 +78,8 @@ int main() {
             int cur = q.front();
             q.pop();
 
-            std::cerr << cur << ' ';
-
             res += cur;
-
+            
             for (auto fn: operations) {
                 int num = fn(cur);
                 if (!visited.contains(num)) {
@@ -96,7 +92,6 @@ int main() {
         q = nxt;
     }
 
-    std::cerr << '\n';
     std::cout << res;
     return 0;
 }
