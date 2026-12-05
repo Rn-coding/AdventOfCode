@@ -1,7 +1,6 @@
 #include <cassert>
 #include <functional>
 #include <iostream>
-#include <queue>
 
 int visited[10000];
 
@@ -11,6 +10,7 @@ int main() {
     std::string inp;
     while (std::cin >> inp) {
         // parsing string : ASSUMES ALL ARE SINGLE DIGIT NUMBERS
+        
         char cur = inp[1];
         if (cur == '*') {
             int digit = inp[2] - '0';
@@ -66,31 +66,21 @@ int main() {
         }
     }
 
-    std::queue<int> q;
-    q.push(0);
-    visited[0] = true;
-
-    while (!q.empty()) {
-        int cur = q.front();
-        q.pop();
-
-        for (auto fn: operations) {
-            int num = fn(cur);
-            if (num > 9999)
-                continue;
-            if (!visited[num]) {
-                q.push(num);
-                visited[num] = true;
-            }
-        }
-    }
 
     int res = 0;
-    for (int i = 1; i < 10000; i++) {
-        if (visited[i]) {
-            res += i;
+    auto dfs = [&] (this auto&& self, int cur) {
+        if (cur > 9999)
+            return;
+        if (visited[cur])
+            return;
+        res += cur;
+        visited[cur] = true;
+        for (auto fn: operations) {
+            self(fn(cur));
         }
-    }
+    };
+    
+    dfs(0);
     std::cout << res;
     return 0;
 }
